@@ -21,6 +21,13 @@ export interface DatabaseSchema {
   auth_state: AuthStateTable;
   auth_session: AuthSessionTable;
   member: MemberTable;
+  browser_session: BrowserSessionTable;
+}
+
+export interface BrowserSessionTable {
+  tokenHash: string;
+  did: string;
+  expiresAt: number;
 }
 
 export interface MemberTable {

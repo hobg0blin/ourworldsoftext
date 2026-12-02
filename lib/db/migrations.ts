@@ -91,6 +91,19 @@ const migrations: Record<string, Migration> = {
       await db.schema.dropTable("member").execute();
     },
   },
+  "005": {
+    async up(db: Kysely<unknown>) {
+      await db.schema
+        .createTable("browser_session")
+        .addColumn("tokenHash", "text", (col) => col.primaryKey())
+        .addColumn("did", "text", (col) => col.notNull())
+        .addColumn("expiresAt", "integer", (col) => col.notNull())
+        .execute();
+    },
+    async down(db: Kysely<unknown>) {
+      await db.schema.dropTable("browser_session").execute();
+    },
+  },
 };
 
 export function getMigrator() {
