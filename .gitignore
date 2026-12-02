@@ -58,5 +58,6 @@ next-env.d.ts
 .gitignore
 
 
-# claude
+# agent harness folders (pi / claude)
+.agents
 .claude
