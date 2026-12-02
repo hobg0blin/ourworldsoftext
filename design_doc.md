@@ -128,7 +128,34 @@ Holes/hackable stuff:
 - Writing directly to index on world creation - prevents race condition, but means we're not relying on the network as a source of truth. STICK WITH THIS BUT TRACK BOTH
 - Back up SQLite file since claim history and arrival times can't be rebuilt (could we rebuild claim history at least just from the network? or is that too resource-intensive)
 
+### DBs
 
+**Worlds table **
+
+| key | value |
+|---- | ---- |
+| world_at_uri | at:// record for the world |
+| name | world name (rkey being claimed) > derived from world_at_uri |
+| claimant | did of world owner > should also be derivable from world_at_uri, no? |
+| alive | true on create, turns false when claim is deleted and detected in jetstream, which tells app to check for older claims or send to graveyard if none exist |
+| arrival_time | jetstream timestamp for out-of-app, local timestamp for in-app |
+| witness | jetstream / app, where it came from |
+| creator | who created it, definitely remains static for possible worlds, TBD how this should behave for real ones |
+| ontological_status | possible / real, whether it was derived from a reference to it or expressly created. is there a way to make necessary a category? necessarily possible worlds? |
+
+
+*Texts table*
+| key | value |
+| --- | --- |
+| text_at_uri | at://record for text block |
+| author | did |
+| world_at_uri | at://record for world (can reference nonexistent world, just computed from at-uri) |
+| world_name | generated from world_at_uri |
+| x, y | |
+| characters | single-line text |
+| created_at | |
+|first_seen | jetstream time_us, when it was first observed |
+| last_updated | jetstream time_us, bumped every update event, determines whether it's displayed on top of previous text |
 
 #### Side notes/old draft stuff
 
