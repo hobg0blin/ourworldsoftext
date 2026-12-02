@@ -10,7 +10,9 @@ This project is a deliberate learning process for Brent. Code is written **toget
 
 In design discussions, present options and trade-offs neutrally. Recommendations only when asked.
 
+Whenever a request is ambiguous or the context is unclear, stop and ask Brent to clarify rather than proceeding on the most likely interpretation. The cost of asking is always lower than the cost of undoing wrong work.
+
 ## Changes
 
 - **2026-12-02** — Cleaned starter/prototype files on `rebuild` branch (prototype components, `lib/world.ts`, prototype API routes, default Next assets); kept OAuth plumbing, lexicon/db tooling, `identity.ts`. Added this Working Mode section.
-- **2026-12-02** — Completed the browser-session refactor's missing schema: `browser_session` table (migration `005`, `tokenHash` PK) + `DatabaseSchema` types. `tsc` green again. Cookie wiring still pending — auth currently still uses the plain `did` cookie.
+- **2026-12-02** — Deleted the orphaned browser-session refactor (`lib/auth/browser-session.ts` + its test; recoverable from history) and reverted the `005` migration attempt. Added the clarify-first rule to Working Mode after an ambiguous instruction led to wrong work.
